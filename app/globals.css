@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+:root{
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+  --bg: #F6F3EC;
+  --bg-soft: #EDE8DC;
+  --surface: #FFFFFF;
+  --ink: #1F2420;
+  --ink-soft: #5B6358;
+  --line: #DAD3C1;
+  --accent: #2F6B4F;
+  --accent-ink: #FFFFFF;
+  --danger: #B5482E;
+  --shadow: 0 1px 2px rgba(31,36,32,0.04), 0 8px 24px rgba(31,36,32,0.06);
+  --radius: 14px;
+}
+
+[data-theme="dark"]{
+  --bg: #151815;
+  --bg-soft: #1D211D;
+  --surface: #20241F;
+  --ink: #EAE7DD;
+  --ink-soft: #9AA395;
+  --line: #333A30;
+  --accent: #6FBE94;
+  --accent-ink: #0E1310;
+  --danger: #E08263;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 12px 32px rgba(0,0,0,0.4);
+}
+
+*{ box-sizing: border-box; }
+html, body{ margin:0; padding:0; }
+body{
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap{
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.brand{
+  display:flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.brand .mark{
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  border: 1px solid var(--line);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+h1{
+  font-family: var(--font-display), serif;
+  font-weight: 600;
+  font-size: 26px;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.controls{
+  display:flex;
+  gap: 8px;
+  align-items:center;
+}
+
+.lang-select, .icon-btn{
+  font-family: var(--font-body), sans-serif;
+  font-size: 13px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+.lang-select:hover, .icon-btn:hover{ border-color: var(--accent); }
+.icon-btn:active{ transform: scale(0.96); }
+.icon-btn{ display:flex; align-items:center; justify-content:center; width: 38px; height: 38px; padding:0; }
+
+.composer{
+  display:flex;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.composer input[type="text"]{
+  flex:1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+  font-size: 15px;
+  padding: 13px 16px;
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.composer input[type="text"]::placeholder{ color: var(--ink-soft); }
+.composer input[type="text"]:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.composer button{
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  border-radius: var(--radius);
+  padding: 0 22px;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+.composer button:hover{ opacity: 0.9; }
+.composer button:active{ transform: scale(0.97); }
+
+.filters{
+  display:flex;
+  gap: 6px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.filters button{
+  font-family: var(--font-body), sans-serif;
+  font-size: 13px;
+  background: transparent;
+  color: var(--ink-soft);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.filters button:hover{ background: var(--bg-soft); }
+.filters button.active{
+  background: var(--bg-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.list{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task{
+  display:flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 14px;
+  box-shadow: var(--shadow);
+  animation: slideIn 0.25s ease;
+}
+@keyframes slideIn{
+  from{ opacity: 0; transform: translateY(-4px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+.task .check{
+  flex-shrink:0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+  margin-top: 1px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.task .check:hover{ border-color: var(--accent); }
+.task.done .check{
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.task .check svg{
+  width: 12px; height: 12px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.task.done .check svg{ opacity: 1; }
+
+.task .text{
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.4;
+  word-break: break-word;
+  padding-top: 1px;
+}
+.task.done .text{
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  text-decoration-color: var(--line);
+}
+
+.task .del{
+  flex-shrink:0;
+  background: transparent;
+  border: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display:flex;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.task .del:hover{ color: var(--danger); background: var(--bg-soft); }
+
+.empty{
+  text-align:center;
+  padding: 60px 20px;
+  color: var(--ink-soft);
+}
+.empty .glyph{
+  font-family: var(--font-display), serif;
+  font-size: 38px;
+  margin-bottom: 8px;
+  opacity: 0.5;
+}
+.empty p{ margin: 0; font-size: 14px; }
+
+.footer{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.footer button{
+  background: transparent;
+  border: none;
+  color: var(--ink-soft);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  padding: 0;
+}
+.footer button:hover{ color: var(--danger); }
+
+@media (max-width: 480px){
+  .wrap{ padding: 32px 16px 60px; }
+  h1{ font-size: 22px; }
+}
+
+*:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation: none !important; transition: none !important; }
+}
